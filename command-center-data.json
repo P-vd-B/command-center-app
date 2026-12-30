@@ -1,0 +1,680 @@
+{
+ "demo": false,
+ "saveGoal": 0,
+ "location": {
+  "name": "'s-Hertogenbosch",
+  "lat": 51.69,
+  "lon": 5.3
+ },
+ "savings": [
+  {
+   "d": "2026-11-24",
+   "v": 4000
+  }
+ ],
+ "spend": [],
+ "training": {
+  "12-minutentest (m)": [],
+  "Push-ups (max)": [],
+  "Gymsessies per week": []
+ },
+ "trainSel": "12-minutentest (m)",
+ "projects": [
+  {
+   "name": "Motor edit app",
+   "color": "#3de1ff",
+   "hist": [
+    {
+     "d": "2026-11-25",
+     "v": 0
+    }
+   ],
+   "next": "",
+   "steps": []
+  },
+  {
+   "name": "Opsporingsboekje",
+   "color": "#8b6cff",
+   "hist": [
+    {
+     "d": "2026-11-25",
+     "v": 0
+    }
+   ],
+   "next": "",
+   "steps": []
+  },
+  {
+   "name": "Unit patches",
+   "color": "#5cff9d",
+   "hist": [
+    {
+     "d": "2026-11-25",
+     "v": 0
+    }
+   ],
+   "next": "",
+   "steps": []
+  },
+  {
+   "name": "Jarvis assistent",
+   "color": "#ff5c7a",
+   "hist": [
+    {
+     "d": "2026-11-25",
+     "v": 0
+    }
+   ],
+   "next": "",
+   "steps": []
+  },
+  {
+   "name": "Nieuwe Auto",
+   "color": "#e8f6ff",
+   "hist": [
+    {
+     "d": "2026-11-28",
+     "v": 0
+    }
+   ],
+   "next": "",
+   "steps": []
+  },
+  {
+   "name": "Studie eigen onderneming",
+   "color": "#1ad9ff",
+   "hist": [
+    {
+     "d": "2026-11-28",
+     "v": 0
+    }
+   ],
+   "next": "",
+   "steps": []
+  },
+  {
+   "name": "DCP fit worden",
+   "color": "#b48cff",
+   "hist": [
+    {
+     "d": "2026-11-28",
+     "v": 0
+    }
+   ],
+   "next": "",
+   "steps": []
+  },
+  {
+   "name": "Gezonde voeding nuttigen",
+   "color": "#46f0a0",
+   "hist": [
+    {
+     "d": "2026-11-28",
+     "v": 0
+    }
+   ],
+   "next": "",
+   "steps": []
+  }
+ ],
+ "prod": [],
+ "boxes": {},
+ "events": [
+  {
+   "d": "2026-11-26",
+   "s": "08:30",
+   "e": "23:30",
+   "t": "Heb ik samen met mijn vriendin een afspraak bij de dokter voor haar. verder is er geen planning of belangrijke zaken. vrijdag heb ik vanaf een officiele opening van de nieuwe brandweerkazerne van drunen daarbij worden wij in officieel tenue verwacht.",
+   "n": "Toegevoegd via Jarvis",
+   "sync": "nieuw"
+  },
+  {
+   "d": "2026-11-26",
+   "s": "09:00",
+   "e": "10:00",
+   "t": "Zal tot ongeveer uur duren en niet de gehele dag",
+   "n": "Toegevoegd via Jarvis",
+   "sync": "nieuw"
+  },
+  {
+   "d": "2026-11-30",
+   "s": "19:30",
+   "e": "22:00",
+   "t": "Poolen met Stijn",
+   "n": "Poolen met Stijn, 19.30 uur komt Stijn mij ophalen"
+  }
+ ],
+ "top3": {
+  "2026-12-29": [
+   {
+    "t": "Autopapieren Renault zoeken thuis",
+    "p": "Nieuwe Auto",
+    "done": false
+   },
+   {
+    "t": "Verzekering regelen nieuwe auto",
+    "p": "Nieuwe Auto",
+    "done": false
+   },
+   null
+  ]
+ },
+ "checkin": {
+  "2026-12-28": {
+   "at": "2026-12-28T19:48:25.951Z",
+   "good": "",
+   "done": [],
+   "moved": [],
+   "dropped": []
+  }
+ },
+ "carry": {
+  "2026-12-29": []
+ },
+ "inbox": [
+  {
+   "id": "mx0qkhaw5a46",
+   "t": "Absoluut",
+   "p": "",
+   "at": "2026-11-28T18:20:52.760Z"
+  }
+ ],
+ "habits": {
+  "2026-11-27": {
+   "train": false
+  }
+ },
+ "weekGoals": {},
+ "trainDone": {},
+ "grow": {
+  "read": {
+   "f1": "2026-11-25"
+  },
+  "applied": {},
+  "notes": {},
+  "base": {},
+  "sel": "f1"
+ },
+ "jarvis": {
+  "greet": false,
+  "voice": "Microsoft Maarten Online (Natural) - Dutch (Netherlands)",
+  "rate": 0.96,
+  "pitch": 0.95,
+  "conv": false,
+  "profile": "butler",
+  "robot": 0,
+  "provider": "browser",
+  "fx": "geen",
+  "vol": 0.2,
+  "fxTones": true,
+  "backMin": 10,
+  "model": "auto",
+  "effort": "high",
+  "extra": "Zakelijk met af en toe een droge grap, hij moet mij met beide benen op de grond houden en niet ophemelen maar ook kritisch zijn. ",
+  "azure": {
+   "region": "westeurope",
+   "voice": "nl-NL-MaartenNeural"
+  },
+  "eleven": {
+   "voice": "",
+   "model": "eleven_multilingual_v2"
+  },
+  "memOn": true,
+  "memory": [],
+  "pro": {
+   "on": true,
+   "lead": 5,
+   "blockStart": true,
+   "blockEnd": true,
+   "events": true,
+   "top3": true,
+   "top3At": "10:00",
+   "train": true,
+   "checkin": true,
+   "checkinAt": "21:00",
+   "review": true,
+   "quietFrom": "22:30",
+   "quietTo": "07:00",
+   "energy": true,
+   "energyBy": "12:00",
+   "projWeekly": true,
+   "projDay": "0",
+   "projAt": "21:00"
+  },
+  "search": true,
+  "barge": true,
+  "silence": 2.5,
+  "wake": false
+ },
+ "settings": {
+  "startPage": "home",
+  "profile": {
+   "name": "Brent",
+   "address": "meneer"
+  },
+  "hours": {
+   "start": 6,
+   "end": 22
+  },
+  "nav": {
+   "hidden": []
+  },
+  "home": {
+   "top3": true,
+   "brief": true,
+   "agenda": true,
+   "now": true,
+   "day": true,
+   "ro": true,
+   "strip": true,
+   "hero": true,
+   "kpi": true,
+   "week": true,
+   "habgrid": true,
+   "face": true
+  },
+  "look": {
+   "custom": false,
+   "a": "#1ad9ff",
+   "b": "#ff9f2e",
+   "bg": "#02070d",
+   "hex": true,
+   "scan": true,
+   "glow": true,
+   "vig": true,
+   "panel": 1,
+   "motion": "auto",
+   "style": "holo",
+   "zoom": 0.9
+  },
+  "boot": {
+   "on": true,
+   "style": "reactor",
+   "title": "J.A.R.V.I.S.",
+   "sub": "Command Center · systemen starten",
+   "dur": 5
+  },
+  "brand": {
+   "t1": "COMMAND",
+   "t2": "CENTER · BRENT"
+  },
+  "motivAI": true,
+  "feat": {}
+ },
+ "reminders": [],
+ "tx": [],
+ "workouts": [],
+ "jlog": [
+  {
+   "id": "mx0qjtu1o75i",
+   "at": 1795890022345,
+   "kind": "pro",
+   "you": "",
+   "say": "Is Hardlopen: 35 min rustig gelukt vandaag?",
+   "acts": [],
+   "patch": null
+  },
+  {
+   "id": "mx0qkat0varz",
+   "at": 1795890044340,
+   "kind": "pro",
+   "you": "Nee het is niet gelukt",
+   "say": "Begrepen. Morgen weer een kans.",
+   "acts": [],
+   "patch": null
+  },
+  {
+   "id": "mx0qkhawykuh",
+   "at": 1795890052760,
+   "kind": "offline",
+   "you": "Absoluut",
+   "say": "Dat begreep ik niet helemaal, dus ik heb het in je inbox gezet. Zeg “wat kun je” voor voorbeelden.",
+   "acts": [
+    "Dat begreep ik niet helemaal, dus ik heb het in je inbox gezet. Zeg “wat kun je” voor voorbeelden."
+   ],
+   "patch": [
+    {
+     "p": [
+      "inbox"
+     ],
+     "id": "mx0qkhaw5a46",
+     "arr": 1,
+     "b": null,
+     "a": {
+      "id": "mx0qkhaw5a46",
+      "t": "Absoluut",
+      "p": "",
+      "at": "2026-11-28T18:20:52.760Z"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mxaimzi2v4f6",
+   "at": 1796481394490,
+   "kind": "pro",
+   "you": "",
+   "say": "Heeft u de training Hardlopen: 38 min rustig gedaan?",
+   "acts": [],
+   "patch": null
+  },
+  {
+   "id": "mxoop1s6gqrf",
+   "at": 1797338094918,
+   "kind": "pro",
+   "you": "",
+   "say": "Heeft u de training Hardlopen: 35 min rustig + versnellingen gedaan?",
+   "acts": [],
+   "patch": null
+  },
+  {
+   "id": "my1yexlfi4af",
+   "at": 1798140479379,
+   "kind": "pro",
+   "you": "",
+   "say": "Heeft u de training Hardlopen: 2× 1600 m gedaan?",
+   "acts": [],
+   "patch": null
+  },
+  {
+   "id": "my4if96wwrir",
+   "at": 1798295019080,
+   "kind": "pro",
+   "you": "",
+   "say": "Heeft u de training Hardlopen: 45 min rustig gedaan?",
+   "acts": [],
+   "patch": null
+  },
+  {
+   "id": "my7my9s8z09q",
+   "at": 1798484023304,
+   "kind": "pro",
+   "you": "",
+   "say": "Heeft u de training Hardlopen: 10× 400 m gedaan?",
+   "acts": [],
+   "patch": null
+  },
+  {
+   "id": "my7orvgom44c",
+   "at": 1798487084040,
+   "kind": "pro",
+   "you": "",
+   "say": "Is Hardlopen: 10× 400 m gelukt vandaag?",
+   "acts": [],
+   "patch": null
+  },
+  {
+   "id": "my8y0iahx4wy",
+   "at": 1798563069593,
+   "kind": "pro",
+   "you": "",
+   "say": "Om 18:00 heeft u Kracht B – bovenlichaam. Tijd om af te ronden.",
+   "acts": [],
+   "patch": null
+  },
+  {
+   "id": "my8y1kkf8igx",
+   "at": 1798563119199,
+   "kind": "pro",
+   "you": "",
+   "say": "Over 9 minuten: Kracht B – bovenlichaam.",
+   "acts": [],
+   "patch": null
+  },
+  {
+   "id": "my8y27pro16l",
+   "at": 1798563149199,
+   "kind": "pro",
+   "you": "",
+   "say": "Is Hardlopen: 35 min rustig + versnellingen gelukt vandaag?",
+   "acts": [],
+   "patch": null
+  }
+ ],
+ "energy": {},
+ "budget": {
+  "cats": [
+   {
+    "id": "boodschappen",
+    "n": "Boodschappen",
+    "lim": 0,
+    "need": true,
+    "color": "#1ad9ff"
+   },
+   {
+    "id": "wonen",
+    "n": "Wonen en vaste lasten",
+    "lim": 0,
+    "need": true,
+    "color": "#b48cff"
+   },
+   {
+    "id": "vervoer",
+    "n": "Vervoer",
+    "lim": 0,
+    "need": true,
+    "color": "#46f0a0"
+   },
+   {
+    "id": "abonnementen",
+    "n": "Abonnementen",
+    "lim": 0,
+    "need": true,
+    "color": "#ff9f2e"
+   },
+   {
+    "id": "sport",
+    "n": "Sport",
+    "lim": 0,
+    "need": true,
+    "color": "#ff4f6d"
+   },
+   {
+    "id": "eten",
+    "n": "Eten buiten de deur",
+    "lim": 0,
+    "need": false,
+    "color": "#7aa8ff"
+   },
+   {
+    "id": "kleding",
+    "n": "Kleding",
+    "lim": 0,
+    "need": false,
+    "color": "#e8f6ff"
+   },
+   {
+    "id": "uitjes",
+    "n": "Uitjes en hobby",
+    "lim": 0,
+    "need": false,
+    "color": "#1ad9ff"
+   },
+   {
+    "id": "projecten",
+    "n": "Projecten",
+    "lim": 0,
+    "need": false,
+    "color": "#b48cff"
+   },
+   {
+    "id": "overig",
+    "n": "Overig",
+    "lim": 0,
+    "need": false,
+    "color": "#46f0a0"
+   }
+  ]
+ },
+ "motivAI": {
+  "d": "",
+  "list": []
+ },
+ "focusLog": [],
+ "why": {
+  "sel": "leven",
+  "mood": "",
+  "areas": {},
+  "step": {},
+  "custom": [],
+  "peps": []
+ },
+ "buy": {
+  "list": [],
+  "wage": 0
+ },
+ "food": {
+  "p": {
+   "goal": "houd",
+   "pace": 0.5,
+   "wish": 85,
+   "len": 188,
+   "age": 23,
+   "sex": "m",
+   "act": 1.35,
+   "diet": "alles",
+   "people": 1,
+   "min": 30,
+   "budget": 60,
+   "main": "ah",
+   "cook2": true,
+   "stores": [
+    "ah",
+    "jumbo",
+    "lidl",
+    "aldi"
+   ],
+   "alg": [],
+   "no": "Wortel, ui, spruitjes, zuurkool, witlof, alle soorten kaas behalve smeerkaas en gesmolte kaas op tosti of andere gerechten",
+   "adj": 0,
+   "aim": "recomp",
+   "prot": 200,
+   "like": [
+    "vlees",
+    "rvg",
+    "pasta",
+    "wrap",
+    "aard",
+    "fast",
+    "snel"
+   ],
+   "fav": "Kwark, gehakt, rood vlees, kip, ",
+   "asked": true
+  },
+  "w": [
+   {
+    "d": "2026-12-28",
+    "v": 104
+   }
+  ],
+  "weeks": {
+   "2026-12-28": {
+    "from": "2026-12-28",
+    "made": 1798491291783,
+    "d": {
+     "2026-12-28": {
+      "o": "o6",
+      "l": "l4",
+      "s": "s19",
+      "d": "d11",
+      "s2": "s13"
+     },
+     "2026-12-29": {
+      "o": "o3",
+      "l": "l11",
+      "s": "s15",
+      "d": "d11",
+      "s2": "s12"
+     },
+     "2026-12-30": {
+      "o": "o3",
+      "l": "l4",
+      "s": "s13",
+      "d": "ff11",
+      "s2": "s6"
+     },
+     "2026-12-31": {
+      "o": "o2",
+      "l": "l2",
+      "s": "s11",
+      "d": "ff11",
+      "s2": "s19"
+     },
+     "2027-01-01": {
+      "o": "o7",
+      "l": "l11",
+      "s": "s1",
+      "d": "ff4",
+      "s2": "s13"
+     },
+     "2027-01-02": {
+      "o": "o3",
+      "l": "l2",
+      "s": "s11",
+      "d": "ff4",
+      "s2": "s21"
+     },
+     "2027-01-03": {
+      "o": "o2",
+      "l": "l7",
+      "s": "s5",
+      "d": "ff2",
+      "s2": "s8"
+     }
+    },
+    "t": {
+     "2026-12-28": 2700,
+     "2026-12-29": 2700,
+     "2026-12-30": 2500,
+     "2026-12-31": 2700,
+     "2027-01-01": 2700,
+     "2027-01-02": 2700,
+     "2027-01-03": 2500
+    }
+   }
+  },
+  "got": {},
+  "have": {},
+  "eat": {},
+  "log": [],
+  "extra": [],
+  "px": {},
+  "deals": [],
+  "dealAt": {
+   "at": 0,
+   "key": ""
+  },
+  "ch": {},
+  "sc": {}
+ },
+ "gym": {
+  "days": [],
+  "log": {},
+  "pick": {}
+ },
+ "updatedAt": 1798563149199,
+ "v": 13,
+ "ft": {
+  "cfg": {
+   "focus": 25,
+   "brk": 5,
+   "long": 15,
+   "rounds": 4,
+   "auto": true
+  },
+  "preset": "pomo",
+  "phase": "idle",
+  "endAt": null,
+  "left": 1500000,
+  "round": 1,
+  "spent": 0,
+  "task": "",
+  "p": "",
+  "noise": "uit",
+  "vol": 0.35,
+  "voice": true,
+  "toBlock": true
+ },
+ "timer": null,
+ "notify": false
+}

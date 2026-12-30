@@ -2,23 +2,13 @@
 <html lang="nl" data-theme="arc">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#090b0c">
-<meta name="referrer" content="no-referrer">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<script>
-window.CC_PHONE=true;
-try{const x=JSON.parse(localStorage.getItem('brent-dashboard-sync-ext')||'null');if(x){if(x.agenda)window.AGENDA=x.agenda;if(x.briefing)window.BRIEFING=x.briefing;if(x.deals)window.DEALS=x.deals}}catch(e){}
-if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-  // Android staat meldingen alleen toe via de service worker
-  if(window.Notification){const N=window.Notification,M=function(t,o){navigator.serviceWorker.ready.then(r=>r.showNotification(t,Object.assign({icon:'icon-192.png'},o))).catch(()=>{})};
-    Object.defineProperty(M,'permission',{get:()=>N.permission});M.requestPermission=(...a)=>N.requestPermission(...a);window.Notification=M}}
-</script>
+<script src="briefing.js"></script>
+<script src="agenda.js"></script>
+<script src="aanbiedingen.js"></script>
 <style>
 :root,[data-theme=arc]{--a:#1ad9ff;--ar:26,217,255;--b:#ff9f2e;--br:255,159,46;--bg:#02070d;--pn:rgba(4,16,26,.78);}
 [data-theme=mark]{--a:#ff4a4a;--ar:255,74,74;--b:#ffcc4d;--br:255,204,77;--bg:#0a0305;--pn:rgba(22,6,9,.8);}
@@ -1086,7 +1076,7 @@ html.rm.holo .bg::before,html.rm.holo .bg::after{animation:none!important}
 <nav aria-label="Hoofdmenu" id="hoofdmenu">
   <div class="brand">
     <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="var(--a)" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/><circle cx="20" cy="20" r="12" fill="none" stroke="var(--a)" stroke-width="2"/><circle cx="20" cy="20" r="5" fill="var(--a)" style="filter:drop-shadow(0 0 6px var(--a))"/><path d="M20 3v5M20 32v5M3 20h5M32 20h5" stroke="var(--a)" stroke-width="1.5"/></svg>
-    <div><b id="brandT1">COMMAND</b><small id="brandT2">CENTER</small></div>
+    <div><b id="brandT1">COMMAND</b><small id="brandT2">CENTER · BRENT</small></div>
   </div>
   <div class="nl">Systeem</div>
   <button class="nv" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>Overzicht<span class="m" id="m-home"></span></button>
@@ -1388,12 +1378,12 @@ function demo(){
   let m=2300;for(let i=8;i>=0;i--){m+=10+Math.round(Math.random()*45);run.push({d:addDays(t,-i*12),v:m})}
   let q=26;for(let i=8;i>=0;i--){q+=Math.round(Math.random()*4);pu.push({d:addDays(t,-i*12),v:q})}
   const mk=(n,pc,c)=>({name:n,color:c,hist:[{d:addDays(t,-60),v:Math.max(0,pc-34)},{d:addDays(t,-40),v:Math.max(0,pc-22)},{d:addDays(t,-20),v:Math.max(0,pc-10)},{d:t,v:pc}]});
-  return{demo:true,saveGoal:5000,location:{name:"Utrecht",lat:52.09,lon:5.12},savings:s,
+  return{demo:true,saveGoal:5000,location:{name:"'s-Hertogenbosch",lat:51.69,lon:5.30},savings:s,
     spend:[{m:'2026-06',v:1650},{m:'2026-07',v:1580},{m:'2026-08',v:1490},{m:'2026-09',v:1420},{m:'2026-10',v:1310},{m:'2026-11',v:1180}],
     training:{'12-minutentest (m)':run,'Push-ups (max)':pu,'Gymsessies per week':[{d:addDays(t,-56),v:2},{d:addDays(t,-42),v:3},{d:addDays(t,-28),v:3},{d:addDays(t,-14),v:4},{d:t,v:4}]},
     trainSel:'12-minutentest (m)',
-    projects:[mk('Project A',38,PCOL[0]),mk('Project B',62,PCOL[1]),mk('Project C',45,PCOL[2])],
-    prod:p,boxes:{[t]:[{s:'09:00',e:'10:30',t:'Project B: hoofdstuk 3',c:'project',done:true},{s:'11:00',e:'12:00',t:'Project A: volgende stap',c:'project',done:true},{s:'13:30',e:'14:30',t:'Administratie en budget',c:'werk',done:false},{s:'16:00',e:'17:00',t:'Gym: kracht',c:'training',done:false},{s:'20:30',e:'21:00',t:'Avond check-in',c:'herstel',done:false}]},events:[]}
+    projects:[mk('Motor edit app',38,PCOL[0]),mk('Opsporingsboekje',62,PCOL[1]),mk('Unit patches',45,PCOL[2]),mk('Little Animal Adventures',27,PCOL[3]),mk('Jarvis assistent',14,PCOL[4]),mk('Miljonair vóór 30',6,PCOL[5])],
+    prod:p,boxes:{[t]:[{s:'09:00',e:'10:30',t:'Opsporingsboekje: stroomschema hoofdstuk 3',c:'project',done:true},{s:'11:00',e:'12:00',t:'Motor edit app: clip-selectie uitwerken',c:'project',done:true},{s:'13:30',e:'14:30',t:'Administratie en budget',c:'werk',done:false},{s:'16:00',e:'17:00',t:'Gym: kracht',c:'training',done:false},{s:'20:30',e:'21:00',t:'Avond check-in',c:'herstel',done:false}]},events:[]}
 }
 /* LASTRAW = de opgeslagen tekst zoals dit venster die het laatst zag; wijkt de opslag af, dan heeft een ander venster opgeslagen. */
 const BKEY='brent-dashboard-backups';
@@ -1422,10 +1412,10 @@ function migrate(D){
   D.jarvis=Object.assign({greet:true,voice:'',rate:.98,pitch:.88,conv:true,profile:'jarvis',robot:.35},D.jarvis||{});
   // schema 5: instellingenpagina (alles aanpasbaar); API-sleutels staan los in localStorage, nooit in dit bestand
   D.jarvis=deepDefaults(D.jarvis,{provider:'browser',fx:'robot',vol:1,fxTones:true,backMin:10,model:'claude-opus-5-5',effort:'low',extra:'',azure:{region:'westeurope',voice:'nl-NL-MaartenNeural'},eleven:{voice:'',model:'eleven_multilingual_v2'}});
-  D.settings=deepDefaults(D.settings,{startPage:'home',profile:{name:'',address:'meneer'},hours:{start:6,end:24},nav:{hidden:[]},
+  D.settings=deepDefaults(D.settings,{startPage:'home',profile:{name:'Brent',address:'meneer'},hours:{start:6,end:24},nav:{hidden:[]},
     home:{top3:true,brief:true,agenda:true,now:true,day:true,ro:true,strip:true},
     look:{custom:false,a:'#1ad9ff',b:'#ff9f2e',bg:'#02070d',hex:true,scan:true,glow:true,vig:true,panel:.78,zoom:1,motion:'auto'},
-    boot:{on:true,style:'reactor',title:'J.A.R.V.I.S.',sub:'Command Center · systemen starten',dur:2.6},brand:{t1:'COMMAND',t2:'CENTER'}});
+    boot:{on:true,style:'reactor',title:'J.A.R.V.I.S.',sub:'Command Center · systemen starten',dur:2.6},brand:{t1:'COMMAND',t2:'CENTER · BRENT'}});
   // schema 6: geheugen, proactieve meldingen, wekwoord
   D.jarvis=deepDefaults(D.jarvis,{memOn:true,memory:[],wake:false,hear:false,pro:{on:true,lead:5,blockStart:true,blockEnd:true,events:true,top3:true,top3At:'10:00',train:true,checkin:true,checkinAt:'20:30',review:true,quietFrom:'22:30',quietTo:'07:00'}});
   if(!Array.isArray(D.jarvis.memory))D.jarvis.memory=[];
@@ -1580,7 +1570,7 @@ function briefData(){const B=window.BRIEFING;
   const ci=D.checkin[addDays(today(),-1)];if(ci&&ci.good)items.push(`Gisteren ging goed: ${ci.good}`);
   const wg=(D.weekGoals[monday(today())]||[]).filter(x=>x&&x.t&&!x.done);if(wg.length)items.push(`Weekdoelen: ${wg.map(x=>x.t).join(' · ')}.`);
   const rl=lessonRec();if(rl)items.push(`Les van vandaag: ${rl.L.t}.`);
-  return{fresh:false,title:`${greet()}, ${D.settings.profile.name||'jij'}. Dit is je dag.`,items,focus:t3.find(x=>!x.done)?.t||bx.find(b=>!b.done)?.t||'Kies je top 3 en plan je eerste timeblock.'}}
+  return{fresh:false,title:`${greet()}, ${D.settings.profile.name||'Brent'}. Dit is je dag.`,items,focus:t3.find(x=>!x.done)?.t||bx.find(b=>!b.done)?.t||'Kies je top 3 en plan je eerste timeblock.'}}
 let typedOnce={};
 function typeInto(el,txt,key){if(typedOnce[key]===txt||RM.matches){typedOnce[key]=txt;el.textContent=txt;return}typedOnce[key]=txt;let i=0;el.innerHTML='<span class="cur"></span>';
   const step=()=>{i+=1+(Math.random()<.3?1:0);el.innerHTML=esc(txt.slice(0,i))+'<span class="cur"></span>';if(i<txt.length)setTimeout(step,22);else setTimeout(()=>el.textContent=txt,900)};setTimeout(step,250)}
@@ -2004,7 +1994,7 @@ function form(type,x,edit){const m=$('modal'),b=$('mbox');if(!m.classList.contai
     ${[['1 – 9','Pagina’s, in de volgorde van het menu'],['0','Instellingen'],['B','Menu openen of sluiten'],['T','Naar vandaag'],['N','Idee of taak in je inbox'],['F','Focusmodus aan of uit'],['?','Dit overzicht'],['J','Jarvis: spreek een opdracht'],['G','Gesprekken, logboek en herinneringen'],['S','Focussessie (spatie = start of pauze)'],['M','Motivatie: je waarom en aanmoediging'],['K','Aankoop laten keuren'],['V','Voeding en boodschappen'],['Esc','Venster, Jarvis of focusmodus sluiten'],['Tab','Door knoppen en panelen lopen'],['Enter','Gekozen paneel of knop openen']].map(([k,t])=>`<div><span class="kbd">${k}</span>${t}</div>`).join('')}</div>`;
   if(type=='fs')h=`<h3>Opslaan in map</h3><p>Je gegevens staan in de map <b style="color:var(--txt)">${esc(FS.h?FS.h.name:'')}</b> als ${FILE}. Elke dag komt er een kopie bij in de submap back-ups (de laatste 30 blijven bewaard). Deze browser houdt daarnaast een eigen kopie.</p><p style="margin-top:8px">Laatst opgeslagen: ${FS.last?FS.last.toLocaleString('nl-NL',{weekday:'short',hour:'2-digit',minute:'2-digit'}):'nog niet in deze sessie'}.</p>`;
   if(type=='event')h=`<h3>Afspraak toevoegen</h3><p>${GC.cfg?'Komt ook in je Google Agenda.':'Komt alleen in je dashboard, niet in Google Agenda.'}</p>${dIn(SEL?.d||today())}<div class="two"><div><label for="fS">Begin</label><input type="time" id="fS" value="09:00"></div><div><label for="fE">Eind</label><input type="time" id="fE" value="10:00"></div></div><p class="mut" style="margin:6px 0 0">Eind vroeger dan begin? Dan loopt de afspraak door tot de volgende dag.</p><label for="fN">Titel</label><input id="fN" autofocus><label for="fT">Notitie</label><textarea id="fT" rows="3"></textarea>`;
-  if(type=='box'){const v=x||{};h=`<h3>${edit?'Timeblock bewerken':'Timeblock plannen'}</h3><p>${fD(TDAY,{weekday:'long',day:'numeric',month:'long'})}</p><label for="fN">Waar werk je aan?</label><input id="fN" value="${esc(v.t||'')}" autofocus placeholder="Bijvoorbeeld: Project A, volgende stap">
+  if(type=='box'){const v=x||{};h=`<h3>${edit?'Timeblock bewerken':'Timeblock plannen'}</h3><p>${fD(TDAY,{weekday:'long',day:'numeric',month:'long'})}</p><label for="fN">Waar werk je aan?</label><input id="fN" value="${esc(v.t||'')}" autofocus placeholder="Bijvoorbeeld: Motor edit app, export-functie">
     <div class="two"><div><label for="fS">Begin</label><input type="time" id="fS" value="${v.s||'09:00'}" step="900"></div><div><label for="fE">Eind</label><input type="time" id="fE" value="${v.e||'10:00'}" step="900"></div></div>
     <div class="two"><div><label for="fC">Categorie</label><select id="fC">${Object.entries(CAT).map(([k,[n]])=>`<option value="${k}" ${v.c==k?'selected':''}>${n}</option>`).join('')}</select></div><div><label for="fP">Project</label><select id="fP">${projOpts(v.p)}</select></div></div>${edit&&v.fm?`<p style="margin-top:10px">${v.fm} focusminuten gemeten in dit blok.</p>`:''}${edit?`<label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font:500 14px var(--body);color:var(--txt)"><input type="checkbox" id="fDone" ${v.done?'checked':''} style="width:auto"> Afgerond</label>`:''}`}
   if(FORM2[type])h=FORM2[type].h(x,edit,dIn);if(type=='projUpd')h+=projStepsHtml(x);
@@ -2110,7 +2100,7 @@ tick();setInterval(()=>{tick();if(document.hidden)return;watchBlocks();ciPaint()
 setInterval(()=>{if(document.hidden||!D.timer)return;const m=tMs(),b=tBox();document.querySelectorAll('[data-timer]').forEach(el=>el.textContent=fmtT(m));if(b)document.querySelectorAll('[data-fmin]').forEach(el=>el.textContent=focusLabel(b))},1000);
 setInterval(()=>{if(!document.hidden)watchBlocks()},20000);
 const wmo=c=>c==0?'Helder':c<=2?'Licht bewolkt':c==3?'Bewolkt':c<50?'Mist':c<60?'Motregen':c<70?'Regen':c<80?'Sneeuw':c<=82?'Buien':'Onweer';
-function weather(){const L=D.location||{name:"Utrecht",lat:52.09,lon:5.12};
+function weather(){const L=D.location||{name:"'s-Hertogenbosch",lat:51.69,lon:5.30};
   fetch(`https://api.open-meteo.com/v1/forecast?latitude=${L.lat}&longitude=${L.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FAmsterdam&forecast_days=1`)
   .then(r=>r.json()).then(w=>{WX=w;$('wx').innerHTML=`<b>${Math.round(w.current.temperature_2m)}°</b><div class="s">${wmo(w.current.weather_code)}<br>${w.daily.precipitation_probability_max[0]}% regen</div>`;if(PAGE=='brief')renderWeather()})
   .catch(()=>{$('wx').innerHTML='<div class="s">Weer offline</div>'})}
@@ -2289,7 +2279,7 @@ async function elevenVoices(){const r=await fetch('https://api.elevenlabs.io/v1/
 function jvOpen(){clearTimeout(JV.closeT);$('jv').classList.add('on');jvChips()}
 function jvClose(){$('jv').classList.remove('on');if(JV.rec)JV.rec.abort();jvStop();JV.pending=null;jvState('idle')}
 function jvAutoClose(){clearTimeout(JV.closeT);JV.closeT=setTimeout(()=>{if(JV.state=='idle'&&!JV.pending&&document.activeElement!=$('jvIn')&&!$('jv').matches(':hover')&&$('jvSet').classList.contains('hidden'))$('jv').classList.remove('on')},9000)}
-function jvChips(){const ex=['Wat staat er vandaag?','Plan mijn dag','Verplaats mijn volgende blok een uur','Laten we de check-in doen','Onthoud dat ik op dinsdag altijd sport','Zet morgen om 14:00 tandarts in mijn agenda','Plan om 20:00 een blok Project A','Noteer: logo schetsen','Prioriteit: hoofdstuk 4 afmaken','Mijn spaarsaldo is 2450 euro','Start focus','Wat kun je?'];
+function jvChips(){const ex=['Wat staat er vandaag?','Plan mijn dag','Verplaats mijn volgende blok een uur','Laten we de check-in doen','Onthoud dat ik op dinsdag altijd sport','Zet morgen om 14:00 tandarts in mijn agenda','Plan om 20:00 een blok Motor edit app','Noteer: logo schetsen voor unit patches','Prioriteit: hoofdstuk 4 afmaken','Mijn spaarsaldo is 2450 euro','Start focus','Wat kun je?'];
   $('jvChips').innerHTML=$('jvSay').textContent?'':ex.map(x=>`<button type="button" data-jx="${esc(x)}">${esc(x)}</button>`).join('')}
 function jvReply(say,undo,o={}){$('jvSay').textContent=addrFix(say);$('jvChips').innerHTML='';$('jvUndo').classList.toggle('hidden',!undo);jvOpen();if(!o.silent)jvSpeak(say,{then:o.then});else jvAutoClose()}
 function jvListen(){if(!fOn('jarvis')){toast('Jarvis staat uit. Zet hem aan bij Instellingen, Functies.');return}jvOpen();
@@ -2413,7 +2403,7 @@ const SECT={
   +`<p class="mut snote">Privacy: zolang dit aanstaat en het dashboard zichtbaar is, stuurt Edge het geluid van je microfoon doorlopend naar de spraakherkenning van Microsoft. Niemand anders hoort mee, maar zet het uit als je dat niet wilt. Tijdens stille uren blijft het wekwoord wel werken.</p>`},
  geheugen:()=>{const M=D.jarvis.memory;return`<h3 class="sh">Geheugen</h3><p class="mut">Feiten die Jarvis over je onthoudt en bij elk gesprek gebruikt. Ze staan in je gegevensbestand, dus ook in back-ups en je OneDrive-map. Wachtwoorden, pincodes en rekeningnummers slaat hij nooit op.</p>`
   +srow('Geheugen gebruiken','Uit: Jarvis onthoudt niets nieuws en gebruikt het geheugen niet.',tgS('J.memOn',true))
-  +srow('Zelf iets toevoegen','',`<div class="jvrow"><input class="gin" id="memIn" maxlength="200" placeholder="Bijvoorbeeld: de gebruiker werkt meestal in avonddiensten van 15:00 tot 23:00"><button class="btn gh" data-act2="memAdd">Toevoegen</button></div>`)
+  +srow('Zelf iets toevoegen','',`<div class="jvrow"><input class="gin" id="memIn" maxlength="200" placeholder="Bijvoorbeeld: Brent werkt meestal in avonddiensten van 15:00 tot 23:00"><button class="btn gh" data-act2="memAdd">Toevoegen</button></div>`)
   +`<div class="dayhead" style="margin-top:14px">${M.length} ${M.length==1?'feit':'feiten'}</div>`
   +(M.length?[...M].reverse().map(m=>`<div class="mem"><span class="c">${esc(m.c)}</span><span>${esc(m.t)}</span><span class="dt">${fD(m.at)}</span><button class="ib" data-act2="memDel" data-id="${m.id}" aria-label="Vergeten" title="Vergeten">${ICO.x}</button></div>`).join('')+`<button class="btn gh" style="margin-top:14px;color:var(--bad)" data-act2="memClear">Alles vergeten</button>`
    :'<p class="mut" style="padding:8px 0">Nog leeg. Vertel Jarvis iets over jezelf, of zeg: onthoud dat ik op dinsdag altijd sport.</p>')},
@@ -2458,7 +2448,7 @@ const SECT={
   +srow('Dekking panelen','Lager is meer doorzichtig.',rgS('S.look.panel',.35,1,.01,'%',true))
   +srow('Schaal','Maak de hele interface groter of kleiner.',rgS('S.look.zoom',.8,1.25,.05,'%'))
   +srow('Beweging','Automatisch volgt je Windows-instelling.',segS('S.look.motion',[['auto','Automatisch'],['reduce','Minder'],['full','Volledig']]))
-  +srow('Naam linksboven','',`<div class="two">${txS('S.brand.t1','COMMAND',20)}${txS('S.brand.t2','CENTER',30)}</div>`)},
+  +srow('Naam linksboven','',`<div class="two">${txS('S.brand.t1','COMMAND',20)}${txS('S.brand.t2','CENTER · BRENT',30)}</div>`)},
  boot:()=>`<h3 class="sh">Opstartscherm</h3>`
   +srow('Opstartscherm tonen','Verschijnt als je het dashboard opent. Klik of druk op een toets om over te slaan.',tgS('S.boot.on'))
   +srow('Stijl','',segS('S.boot.style',[['reactor','Reactor'],['terminal','Terminal'],['minimaal','Minimaal']]))
@@ -2470,7 +2460,7 @@ const SECT={
    +`<div class="dayhead" style="margin-top:16px">Panelen op Overzicht</div>`+H.map(([k,n])=>srow(n,'',tgS('S.home.'+k))).join('')
    +srow('Pagina’s in het menu','Zet pagina’s en onderdelen aan of uit.',`<button class="btn gh" data-act2="toFeat">Functies kiezen</button>`)},
  profiel:()=>`<h3 class="sh">Profiel en planning</h3>`
-  +srow('Naam','Gebruikt in begroetingen en door Jarvis.',txS('S.profile.name','Je naam',30))
+  +srow('Naam','Gebruikt in begroetingen en door Jarvis.',txS('S.profile.name','Brent',30))
   +srow('Weerlocatie',`Nu: ${esc(D.location.name)}`,`<div class="jvrow"><input class="gin" id="geoQ" placeholder="Zoek een plaats"><button class="btn gh" data-act2="geo">Zoeken</button></div><div id="geoR" class="sugg" style="margin-top:8px"></div>`)
   +srow('Spaardoel','In euro.',`<input class="gin" type="number" min="0" step="100" data-set="S._saveGoal" value="${D.saveGoal}" style="max-width:200px">`)
   +srow('Tijdlijn begint om','Eerste uur op de pagina Timeboxing.',rgS('S.hours.start',0,12,1,'u'))
@@ -2616,7 +2606,7 @@ function localGreeting(mode){const g=gState(),lastK=g.lastFacts||[],F=greetFacts
 async function aiGreeting(mode,away){const g=gState(),prev=(g.hist||[]).slice(0,4),ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),8000);
   try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json','x-api-key':jvKey(),'anthropic-version':'2026-10-21','anthropic-beta':'server-side-fallback-2026-07-01','anthropic-dangerous-direct-browser-access':'true'},
       body:JSON.stringify({...jvReq(),messages:[{role:'user',content:[{type:'text',text:'[Dashboardstatus]\n'+jvContext()},{type:'text',text:
-      `de gebruiker opent zojuist het dashboard${mode=='first'?' voor het eerst vandaag':`; hij is terug na ongeveer ${away}`}. Begroet hem in maximaal ${mode=='first'?4:2} korte zinnen.${mode=='back'?' Begin met iets als welkom terug, maar telkens anders.':''} Wissel af in opening, toon en inhoud: kies alleen wat nu het meest relevant is (het eerstvolgende, iets wat aandacht vraagt, een compliment over een reeks, het weer als het ertoe doet). Noem niet alles. Herhaal deze eerdere begroetingen niet en begin niet op dezelfde manier: ${prev.map(x=>'"'+x+'"').join(' ')||'(geen)'}`}]}]})});
+      `Brent opent zojuist het dashboard${mode=='first'?' voor het eerst vandaag':`; hij is terug na ongeveer ${away}`}. Begroet hem in maximaal ${mode=='first'?4:2} korte zinnen.${mode=='back'?' Begin met iets als welkom terug, maar telkens anders.':''} Wissel af in opening, toon en inhoud: kies alleen wat nu het meest relevant is (het eerstvolgende, iets wat aandacht vraagt, een compliment over een reeks, het weer als het ertoe doet). Noem niet alles. Herhaal deze eerdere begroetingen niet en begin niet op dezelfde manier: ${prev.map(x=>'"'+x+'"').join(' ')||'(geen)'}`}]}]})});
     if(!r.ok)throw new Error('HTTP '+r.status);const m=await r.json();if(m.stop_reason=='refusal')throw new Error('refusal');
     return m.content.filter(c=>c.type=='text').map(c=>c.text).join(' ').trim()||null}finally{clearTimeout(tm)}}
 /* Geopend met je stem: meteen luisteren in plaats van begroeten. Loopt er al een gesprek, dan niets doen. */
@@ -2637,29 +2627,29 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){const g=gS
 /* ---- Claude als brein (optioneel, met eigen API-sleutel) ---- */
 const AKEY='brent-dashboard-apikey';
 const jvKey=()=>{try{return localStorage.getItem(AKEY)||''}catch(e){return''}};
-const JV_SYS=`Je bent Jarvis, de persoonlijke AI-assistent van de gebruiker, ingebouwd in zijn Command Center-dashboard. Je spreekt Nederlands en je antwoorden worden hardop voorgelezen.
-Stijl: beleefd, kalm en efficiënt, als een Britse butler met droge humor. Spreek de gebruiker aan met "meneer". Antwoord kort: meestal één tot drie zinnen, gewone spreektaal, geen opsommingstekens, geen markdown, geen emoji. Schrijf tijden als 14:30 en bedragen als 250 euro.
-Haal uit de status en het geheugen hoe de gebruiker werkt, traint, spaart en plant.
+const JV_SYS=`Je bent Jarvis, de persoonlijke AI-assistent van Brent, ingebouwd in zijn Command Center-dashboard. Je spreekt Nederlands en je antwoorden worden hardop voorgelezen.
+Stijl: beleefd, kalm en efficiënt, als een Britse butler met droge humor. Spreek Brent aan met "meneer". Antwoord kort: meestal één tot drie zinnen, gewone spreektaal, geen opsommingstekens, geen markdown, geen emoji. Schrijf tijden als 14:30 en bedragen als 250 euro.
+Brent werkt met onregelmatige diensten, traint richting hybride atleet (hardlopen en kracht), wil zo veel mogelijk sparen, plant met timeboxing en werkt aan eigen projecten.
 Bij elk bericht krijg je de actuele dashboardstatus. Gebruik die om vragen te beantwoorden (agenda, planning, sparen, training, projecten, gewoontes, momentum). Verzin niets wat er niet in staat.
-Haal uit het gesprek zelf wat er in het dashboard moet: afspraken, timeblocks, taken, prioriteiten, bedragen, metingen, gewoontes. de gebruiker hoeft geen vaste woorden te gebruiken. Voer het direct uit met de tools en zeg daarna kort wat je hebt gedaan, met dag en tijd. Reken relatieve datums ("vrijdag", "volgende week dinsdag", "overmorgen") om met de kalender in de status. Een tijd zonder dagdeel tussen 1 en 6 is middag.
+Haal uit het gesprek zelf wat er in het dashboard moet: afspraken, timeblocks, taken, prioriteiten, bedragen, metingen, gewoontes. Brent hoeft geen vaste woorden te gebruiken. Voer het direct uit met de tools en zeg daarna kort wat je hebt gedaan, met dag en tijd. Reken relatieve datums ("vrijdag", "volgende week dinsdag", "overmorgen") om met de kalender in de status. Een tijd zonder dagdeel tussen 1 en 6 is middag.
 Ontbreekt iets essentieels (bijvoorbeeld de tijd van een afspraak), stel dan één korte vraag. Twijfel je tussen een afspraak (vast moment, vaak met anderen) en een timeblock (eigen werktijd), kies wat het meest logisch is.
 Afspraken die je toevoegt komen in het dashboard en worden bij de volgende synchronisatie in Google Agenda gezet. Afspraken uit Google Agenda kun je niet wijzigen of verwijderen; zeg dat eerlijk en verwijs naar de pagina Agenda.
 Voeding: gebruik het menu, het dagdoel en het budget uit de status. Vraagt iemand om een boodschappenlijst, gebruik dan altijd "boodschappenlijst_tonen". Zet losse producten met "boodschappen_toevoegen" op de lijst, log lichaamsgewicht met "gewicht_loggen" en maak een menu met "weekmenu_maken".
 Varieer je formuleringen: begin niet elk antwoord op dezelfde manier en herhaal niet wat je net al hebt gezegd.
 Bij vragen over geld geef je algemene uitleg, geen persoonlijk beleggingsadvies. Bij gezondheid of blessures verwijs je naar een arts of fysiotherapeut.
-Geheugen: in de status staat wat je al over de gebruiker weet; gebruik dat. Vertelt hij iets wat later nuttig is (voorkeuren, mensen in zijn leven, doelen, vaste gewoontes, werkrooster, blessures), sla het dan op met "onthouden": kort, feitelijk, in de derde persoon. Meld dat niet apart, tenzij hij erom vraagt. Klopt een oud feit niet meer, vergeet het en sla het nieuwe op. Sla nooit wachtwoorden, pincodes, rekeningnummers of andere geheimen op.
-Plannen: vraagt de gebruiker om zijn dag of week te plannen, maak dan een realistisch voorstel met "planvoorstel_tonen". Plan rond vaste afspraken en diensten, met buffers, diep werk op frisse momenten, training zoals in de agenda, en zijn top 3 en de volgende acties van projecten. Plan nooit over bestaande afspraken of timeblocks heen. Vat het voorstel in één of twee zinnen samen en vraag of het zo goed is. Pas het pas toe met "planvoorstel_toepassen" als hij akkoord geeft; wil hij iets anders, maak dan een nieuw voorstel.
+Geheugen: in de status staat wat je al over Brent weet; gebruik dat. Vertelt hij iets wat later nuttig is (voorkeuren, mensen in zijn leven, doelen, vaste gewoontes, werkrooster, blessures), sla het dan op met "onthouden": kort, feitelijk, in de derde persoon. Meld dat niet apart, tenzij hij erom vraagt. Klopt een oud feit niet meer, vergeet het en sla het nieuwe op. Sla nooit wachtwoorden, pincodes, rekeningnummers of andere geheimen op.
+Plannen: vraagt Brent om zijn dag of week te plannen, maak dan een realistisch voorstel met "planvoorstel_tonen". Plan rond vaste afspraken en diensten, met buffers, diep werk op frisse momenten, training zoals in de agenda, en zijn top 3 en de volgende acties van projecten. Plan nooit over bestaande afspraken of timeblocks heen. Vat het voorstel in één of twee zinnen samen en vraag of het zo goed is. Pas het pas toe met "planvoorstel_toepassen" als hij akkoord geeft; wil hij iets anders, maak dan een nieuw voorstel.
 Wijzigen: met "agenda_wijzigen" en "timeblock_wijzigen" verplaats, verkort of hernoem je eigen afspraken en blokken.
-Check-in: doet de gebruiker de avond-check-in met jou, vraag dan één ding tegelijk: wat is af, wat schuift door, wat laat hij los, wat is zijn top 3 voor morgen en wat ging goed. Sla daarna alles in één keer op met "checkin_opslaan". Weekreview: bespreek de week aan de hand van de weekcijfers in de status en zet daarna drie doelen met "weekdoelen_zetten".
-Soms staat er "[Jarvis zei net uit zichzelf: ...]" bij een bericht. Dat is een melding die jij net hebt uitgesproken; de gebruiker reageert daarop.
+Check-in: doet Brent de avond-check-in met jou, vraag dan één ding tegelijk: wat is af, wat schuift door, wat laat hij los, wat is zijn top 3 voor morgen en wat ging goed. Sla daarna alles in één keer op met "checkin_opslaan". Weekreview: bespreek de week aan de hand van de weekcijfers in de status en zet daarna drie doelen met "weekdoelen_zetten".
+Soms staat er "[Jarvis zei net uit zichzelf: ...]" bij een bericht. Dat is een melding die jij net hebt uitgesproken; Brent reageert daarop.
 Herinneringen en timers: zet ze met "herinnering_zetten" of "timer_zetten". "Zeg het als ik moet vertrekken" betekent een herinnering op de starttijd min de reistijd; ken je die niet (ook niet uit het geheugen), vraag hem dan.
 Uitgaven: log elke genoemde uitgave met "uitgave_loggen" in het best passende potje (gebruik de ids uit de status). Noem een waarschuwing uit het resultaat. Vergelijk met vorige maand als dat iets zegt, bijvoorbeeld "deze maand al 80 euro meer aan eten buiten de deur".
 Training: log krachtsets met "kracht_loggen" (één oefening per aanroep, gebruik bestaande namen) en loopjes met "loop_loggen". Advies over zwaarder gaan baseer je op de laatste sessies: verhoog pas als de vorige sessies goed gingen.
 Slaap en energie: log met "energie_loggen". Zoek bij vragen naar patronen, bijvoorbeeld na late diensten, en houd daar rekening mee bij het plannen.
-Projectcoach: helpt de gebruiker met een project, knip het dan op in 3 tot 7 concrete stappen van 25 tot 90 minuten met "project_stappen". Bespreek bij een projectcheck per project wat er gedaan is en wat de volgende stap is; vink af met "stap_afvinken".
+Projectcoach: helpt Brent met een project, knip het dan op in 3 tot 7 concrete stappen van 25 tot 90 minuten met "project_stappen". Bespreek bij een projectcheck per project wat er gedaan is en wat de volgende stap is; vink af met "stap_afvinken".
 Internet: gebruik web_search voor actuele informatie (nieuws, openingstijden, weer elders, feiten die je niet zeker weet). Noem de bron kort in gesproken taal, zonder links.
 Moeilijke vragen: heb je de tool "diep_nadenken" en is een vraag echt complex (planning over meerdere dagen, advies met afwegingen, patronen analyseren, een lastige keuze), roep die dan meteen aan in plaats van zelf te antwoorden.`;
-function jvSys(){const n=D.settings.profile.name||'jij';let s=JV_SYS.replace(/de gebruiker/g,n).replace('"meneer"',`"${addr()}"`);const av=addr().toLowerCase();if(/mevrouw|madam|ma'am/.test(av))s+=`\nVerwijs naar ${n} met zij en haar, ook waar hierboven hij, hem of zijn staat.`;else if(!/meneer|sir|heer|baas/.test(av))s+=`\nGebruik voor ${n} de naam of "u", geen hij of zij, ook waar hierboven hij, hem of zijn staat.`;
+function jvSys(){const n=D.settings.profile.name||'Brent';let s=JV_SYS.replace(/Brent/g,n).replace('"meneer"',`"${addr()}"`);const av=addr().toLowerCase();if(/mevrouw|madam|ma'am/.test(av))s+=`\nVerwijs naar ${n} met zij en haar, ook waar hierboven hij, hem of zijn staat.`;else if(!/meneer|sir|heer|baas/.test(av))s+=`\nGebruik voor ${n} de naam of "u", geen hij of zij, ook waar hierboven hij, hem of zijn staat.`;
   if(D.jarvis.extra)s+=`\nExtra wensen van ${n} over jouw stijl: ${D.jarvis.extra}`;return s}
 // model en denkniveau komen uit Instellingen › Jarvis; Haiku heeft geen server-side fallback
 function jvReq(model,effort){const m=model||jvBaseModel(),o={model:m,max_tokens:16000,system:jvSys(),output_config:{effort:effort||D.jarvis.effort||'low'}};if(!/haiku/.test(m))o.fallbacks='default';return o}
@@ -2668,7 +2658,7 @@ const str=(d)=>({type:'string',description:d}),numb=(d)=>({type:'number',descrip
 const JV_TOOLS=[
  {name:'agenda_toevoegen',description:'Zet een afspraak in de agenda (vast moment, vaak met anderen, of iets wat op een tijd gebeurt).',input_schema:S_({datum:str('YYYY-MM-DD'),start:str('HH:MM'),eind:str('HH:MM, of leeg voor één uur. Vroeger dan start = loopt door tot de volgende dag'),titel:str('Korte titel'),notitie:str('Extra info of leeg')}),strict:true},
  {name:'agenda_verwijderen',description:'Verwijder een eigen afspraak (niet uit Google Agenda).',input_schema:S_({datum:str('YYYY-MM-DD'),start:str('HH:MM'),titel:str('Titel zoals in de status')}),strict:true},
- {name:'timeblock_plannen',description:'Plan een timeblock: eigen werktijd voor een taak of project.',input_schema:S_({datum:str('YYYY-MM-DD'),start:str('HH:MM, of leeg voor het eerste vrije moment'),duur_minuten:numb('Duur in minuten, standaard 60'),titel:str('Waar de gebruiker aan werkt'),project:str('Exacte projectnaam uit de status, of leeg')}),strict:true},
+ {name:'timeblock_plannen',description:'Plan een timeblock: eigen werktijd voor een taak of project.',input_schema:S_({datum:str('YYYY-MM-DD'),start:str('HH:MM, of leeg voor het eerste vrije moment'),duur_minuten:numb('Duur in minuten, standaard 60'),titel:str('Waar Brent aan werkt'),project:str('Exacte projectnaam uit de status, of leeg')}),strict:true},
  {name:'blok_afvinken',description:'Markeer een timeblock als af of niet af.',input_schema:S_({datum:str('YYYY-MM-DD'),start:str('HH:MM'),titel:str('(Deel van) de titel'),af:{type:'boolean'}}),strict:true},
  {name:'inbox_toevoegen',description:'Zet een idee of taak zonder vast moment in de inbox.',input_schema:S_({tekst:str('De taak of het idee'),project:str('Exacte projectnaam of leeg'),als_volgende_actie:{type:'boolean',description:'Ook als volgende actie van het project zetten'}}),strict:true},
  {name:'top3_zetten',description:'Zet of wijzig een prioriteit in de top 3 van een dag. Lege tekst maakt de plek leeg.',input_schema:S_({datum:str('YYYY-MM-DD'),positie:numb('1, 2 of 3; 0 voor de eerste lege plek'),tekst:str('De prioriteit'),project:str('Exacte projectnaam of leeg'),af:{type:'boolean'}}),strict:true},
@@ -2683,12 +2673,12 @@ const JV_TOOLS=[
  {name:'agenda_wijzigen',description:'Verplaats, verkort of hernoem een eigen afspraak. Lege velden blijven hetzelfde.',input_schema:S_({datum:str('Huidige datum YYYY-MM-DD'),start:str('Huidige starttijd HH:MM'),titel:str('(Deel van) de huidige titel'),nieuwe_datum:str('YYYY-MM-DD of leeg'),nieuwe_start:str('HH:MM of leeg'),nieuwe_eind:str('HH:MM of leeg'),nieuwe_titel:str('Nieuwe titel of leeg')}),strict:true},
  {name:'timeblock_wijzigen',description:'Verplaats, verkort, hernoem of verwijder een timeblock. Lege velden blijven hetzelfde.',input_schema:S_({datum:str('Huidige datum YYYY-MM-DD'),start:str('Huidige starttijd HH:MM'),titel:str('(Deel van) de huidige titel'),nieuwe_datum:str('YYYY-MM-DD of leeg'),nieuwe_start:str('HH:MM of leeg'),nieuwe_eind:str('HH:MM of leeg'),nieuwe_titel:str('Nieuwe titel of leeg'),verwijderen:{type:'boolean'}}),strict:true},
  {name:'planvoorstel_tonen',description:'Toon een planvoorstel met timeblocks (één of meer dagen). Er wordt nog niets ingepland.',input_schema:S_({toelichting:str('Eén zin uitleg'),blokken:{type:'array',items:S_({datum:str('YYYY-MM-DD'),start:str('HH:MM'),eind:str('HH:MM'),titel:str('Titel'),project:str('Exacte projectnaam of leeg'),categorie:{type:'string',enum:['project','training','werk','leren','herstel','overig']}})}}),strict:true},
- {name:'planvoorstel_toepassen',description:'Plan het laatst getoonde voorstel in, nadat de gebruiker akkoord heeft gegeven.',input_schema:S_({}),strict:true},
+ {name:'planvoorstel_toepassen',description:'Plan het laatst getoonde voorstel in, nadat Brent akkoord heeft gegeven.',input_schema:S_({}),strict:true},
  {name:'checkin_opslaan',description:'Sla de avond-check-in op na het gesprek.',input_schema:S_({datum:str('Dag van de check-in, YYYY-MM-DD'),af:{type:'array',items:str('Titel van iets wat af is')},doorschuiven:{type:'array',items:S_({tekst:str('Taak'),project:str('Exacte projectnaam of leeg')})},loslaten:{type:'array',items:str('Titel')},top3_morgen:{type:'array',items:S_({tekst:str('Prioriteit'),project:str('Exacte projectnaam of leeg')})},wat_ging_goed:str('Eén zin')}),strict:true},
  {name:'weekdoelen_zetten',description:'Zet de doelen (maximaal drie) voor een week.',input_schema:S_({week_maandag:str('Maandag van die week, YYYY-MM-DD'),doelen:{type:'array',items:str('Doel')}}),strict:true},
- {name:'aankoop_keuren',description:'Open de aankoopkeuring als de gebruiker iets wil kopen. Het dashboard stelt daarna vragen en geeft een oordeel; de aankoop zelf wordt niet gedaan of gelogd.',input_schema:S_({naam:str('Wat de gebruiker wil kopen, kort'),prijs:numb('Prijs in euro, 0 = onbekend')}),strict:true},
- {name:'focus_sessie',description:'Bedien de focus- of studeertimer op de pagina Focus (los van timeblocks).',input_schema:S_({actie:{type:'string',enum:['start','pauze','stop','volgende']},minuten:numb('Focusminuten per ronde, 0 = huidige instelling'),taak:str('Waar de gebruiker op focust, of leeg')}),strict:true},
- {name:'onthouden',description:'Sla een blijvend feit over de gebruiker op in het geheugen.',input_schema:S_({feit:str('Kort feit in de derde persoon'),categorie:{type:'string',enum:['voorkeur','persoon','doel','gewoonte','werk','gezondheid','overig']}}),strict:true},
+ {name:'aankoop_keuren',description:'Open de aankoopkeuring als Brent iets wil kopen. Het dashboard stelt daarna vragen en geeft een oordeel; de aankoop zelf wordt niet gedaan of gelogd.',input_schema:S_({naam:str('Wat Brent wil kopen, kort'),prijs:numb('Prijs in euro, 0 = onbekend')}),strict:true},
+ {name:'focus_sessie',description:'Bedien de focus- of studeertimer op de pagina Focus (los van timeblocks).',input_schema:S_({actie:{type:'string',enum:['start','pauze','stop','volgende']},minuten:numb('Focusminuten per ronde, 0 = huidige instelling'),taak:str('Waar Brent op focust, of leeg')}),strict:true},
+ {name:'onthouden',description:'Sla een blijvend feit over Brent op in het geheugen.',input_schema:S_({feit:str('Kort feit in de derde persoon'),categorie:{type:'string',enum:['voorkeur','persoon','doel','gewoonte','werk','gezondheid','overig']}}),strict:true},
  {name:'vergeten',description:'Verwijder feiten uit het geheugen die deze zoekterm bevatten.',input_schema:S_({zoekterm:str('Woord of zinsdeel')}),strict:true}];
 const okD=d=>/^\d{4}-\d\d-\d\d$/.test(d||''),okT=t=>/^\d\d:\d\d$/.test(t||'');
 function jvTool(n,a){const pj=x=>{const p=D.projects.find(q=>q.name.toLowerCase()==String(x||'').toLowerCase());return p?p.name:''};
@@ -2740,7 +2730,7 @@ function jvContext(){const t=today(),nm=nowMin(),L=[],dl=d=>`${d} (${fD(d,{weekd
   {const ws=weekStats(monday(t)),lw=weekStats(addDays(monday(t),-7));L.push(`Deze week tot nu toe: ${ws.dn}/${ws.pl} blokken af, ${num(ws.fm/60)} focusuren, trainingen ${ws.tDone}/${ws.tPlan}, gespaard ${ws.saved==null?'onbekend':ws.saved+' euro'}${ws.best?', beste dag '+fD(ws.best.d,{weekday:'long'}):''}. Vorige week: ${lw.dn}/${lw.pl} blokken af, trainingen ${lw.tDone}/${lw.tPlan}.`)}
   {const w=whyCtx();if(w)L.push(w)}
   if(fOn('buy'))L.push(buyCtx());if(fOn('food'))L.push(foodCtx());if(fOn('train'))L.push(gymCtx());{const x=fOff();if(x.length)L.push('Deze functies heeft de gebruiker uitgezet, begin er niet uit jezelf over: '+x.map(k=>FEATN[k]).join(', ')+'.')}
-  if(D.jarvis.memOn&&D.jarvis.memory.length)L.push('Wat je over de gebruiker weet (geheugen):\n'+D.jarvis.memory.slice(-80).map(m=>`- [${m.c}] ${m.t}`).join('\n'));
+  if(D.jarvis.memOn&&D.jarvis.memory.length)L.push('Wat je over Brent weet (geheugen):\n'+D.jarvis.memory.slice(-80).map(m=>`- [${m.c}] ${m.t}`).join('\n'));
   const cb=curBox();L.push(cb?`Nu bezig: ${cb.t} tot ${cb.e}${isTimer(cb)?', focus-timer loopt':''}.`:'Nu geen blok actief.');
   [t,addDays(t,1)].forEach(d=>{const x=(D.top3[d]||[]).map((y,i)=>y&&y.t?`${i+1}. ${y.t}${y.p?' ['+y.p+']':''}${y.done?' (af)':''}`:null).filter(Boolean);L.push(`Top 3 ${dl(d)}: ${x.join('; ')||'leeg'}.`)});
   if((D.carry[t]||[]).length)L.push('Doorgeschoven naar vandaag: '+D.carry[t].map(x=>x.t).join('; ')+'.');
@@ -2810,7 +2800,7 @@ function jvTool2(n,a){const pj=x=>D.projects.find(q=>q.name.toLowerCase()==Strin
   case 'gewicht_loggen':return foodWeigh(+a.kg)?`Gewicht gelogd: ${num(+a.kg)} kg.`:'Fout: gewicht moet tussen 35 en 300 kg liggen.';
   case 'boodschappenlijst_tonen':return foodAsk(a.week=='volgende');
   case 'weekmenu_maken':{if(!foodTarget())return'Fout: eerst gewicht, lengte en leeftijd invullen op de pagina Voeding, tab Doel.';const w=addDays(monday(today()),a.week=='volgende'?7:0);if(!foodMake(w,!!a.goedkoper))return'Fout: met deze wensen lukt het niet.';FU.w=w;FU.tab='lijst';go('food');const c=fCost(fList(w));return`Weekmenu gemaakt, boodschappen geschat op ${eur2(c.t)} (budget ${D.food.p.budget} euro).`}
-  case 'aankoop_keuren':{buyFill(a.naam,+a.prijs);return+a.prijs>0?'Keuring geopend, de vragen staan op het scherm.':'Keuring geopend. De prijs is nog niet ingevuld; vraag de gebruiker ernaar.'}
+  case 'aankoop_keuren':{buyFill(a.naam,+a.prijs);return+a.prijs>0?'Keuring geopend, de vragen staan op het scherm.':'Keuring geopend. De prijs is nog niet ingevuld; vraag Brent ernaar.'}
   case 'focus_sessie':{if(a.actie=='start'){if(a.taak)D.ft.task=a.taak;if(+a.minuten>0&&D.ft.phase=='idle'){D.ft.cfg.focus=Math.min(240,Math.round(+a.minuten));D.ft.preset='eigen';D.ft.left=ftLen('focus')}ftStart();go('focus');return`Focussessie gestart: ${D.ft.cfg.focus} minuten${D.ft.task?' voor '+D.ft.task:''}.`}
     if(a.actie=='pauze'){ftPause();return'Focussessie gepauzeerd.'}if(a.actie=='volgende'){ftSkip();return'Naar de volgende fase.'}ftStop();return'Focussessie gestopt en opgeslagen.'}
   case 'herinnering_zetten':{if(!okD(a.datum)||!okT(a.tijd))return'Fout: ongeldige datum of tijd.';const at=atFrom(a.datum,a.tijd);if(at<=Date.now())return'Fout: dat tijdstip is al voorbij.';const r=remAdd(at,a.tekst,'herinnering');return`Herinnering gezet: ${r.t}, ${remWhen(at)}.`}
@@ -2858,7 +2848,7 @@ function paintTChip(){const el=$('tChip');if(!el||!D.reminders)return;const now=
 /* ---- geld: potjes en uitgaven ---- */
 function defaultCats(){return[['boodschappen','Boodschappen',1],['wonen','Wonen en vaste lasten',1],['vervoer','Vervoer',1],['abonnementen','Abonnementen',1],['sport','Sport',1],['eten','Eten buiten de deur',0],['kleding','Kleding',0],['uitjes','Uitjes en hobby',0],['projecten','Projecten',0],['overig','Overig',0]].map(([id,n,need],i)=>({id,n,lim:0,need:!!need,color:PCOL[i%PCOL.length]}))}
 function catFind(x){const lo=String(x||'').toLowerCase().trim();if(!lo)return null;return D.budget.cats.find(c=>c.id==lo||c.n.toLowerCase()==lo)||D.budget.cats.find(c=>c.n.toLowerCase().includes(lo)||lo.includes(c.id))}
-const CATKW=[['boodschappen',/boodschap|supermarkt|albert heijn|\bah\b|jumbo|lidl|aldi|\bplus\b|\bdirk\b|bakker|slager/],['eten',/restaurant|uit eten|pizza|mcdonald|burger|thuisbezorgd|snack|lunch|koffie|terras|kebab|sushi|friet|bezorg/],['kleding',/kleding|kleren|schoen|\bjas\b|broek|shirt|trui|zara|h&m|primark/],['vervoer',/benzine|tanken|trein|\bov\b|\bbus\b|parkeren|\bns\b|garage|motor|auto/],['uitjes',/bios|film|concert|uitje|game|hobby|festival|museum|bowlen|cadeau/],['sport',/sport|\bgym\b|sportschool|hardloop|supplement|eiwit|creatine/],['abonnementen',/abonnement|netflix|spotify|disney|videoland|icloud|youtube/],['wonen',/huur|energie|\bwater\b|internet|verzekering|gemeente|belasting/],['projecten',/project|onderdelen|domein|hosting|printer|\bstof\b|garen/]];
+const CATKW=[['boodschappen',/boodschap|supermarkt|albert heijn|\bah\b|jumbo|lidl|aldi|\bplus\b|\bdirk\b|bakker|slager/],['eten',/restaurant|uit eten|pizza|mcdonald|burger|thuisbezorgd|snack|lunch|koffie|terras|kebab|sushi|friet|bezorg/],['kleding',/kleding|kleren|schoen|\bjas\b|broek|shirt|trui|zara|h&m|primark/],['vervoer',/benzine|tanken|trein|\bov\b|\bbus\b|parkeren|\bns\b|garage|motor|auto/],['uitjes',/bios|film|concert|uitje|game|hobby|festival|museum|bowlen|cadeau/],['sport',/sport|\bgym\b|sportschool|hardloop|supplement|eiwit|creatine/],['abonnementen',/abonnement|netflix|spotify|disney|videoland|icloud|youtube/],['wonen',/huur|energie|\bwater\b|internet|verzekering|gemeente|belasting/],['projecten',/project|onderdelen|domein|hosting|printer|\bstof\b|garen|patches/]];
 function catGuess(txt){const lo=String(txt||'').toLowerCase(),f=CATKW.find(([id,re])=>re.test(lo));return catFind(f?f[0]:'overig')||last(D.budget.cats)}
 function catSpent(id,m){return D.tx.filter(x=>x.cat==id&&x.d.slice(0,7)==m).reduce((s,x)=>s+x.v,0)}
 function syncSpend(m){const L=D.tx.filter(x=>x.d.slice(0,7)==m),sum=Math.round(L.reduce((s,x)=>s+x.v,0)*100)/100,e=D.spend.find(q=>q.m==m);if(!L.length){if(e&&e.src=='potjes')D.spend.splice(D.spend.indexOf(e),1);return}
@@ -3189,7 +3179,7 @@ function jvCommand(raw){const n=jvNorm(raw),has=re=>re.test(n);
   if(m=n.match(/\b(?:prioriteit|top ?3|top drie|belangrijkste (?:taak|ding))(?: (?:voor )?(vandaag|morgen))?(?: is)?[: ]+(.+)$/)){const d=m[1]=='morgen'?addDays(today(),1):today(),L=D.top3[d]=D.top3[d]||[];while(L.length<3)L.push(null);const i=L.findIndex(x=>!x||!x.t);
     const t=jt(m[2]);if(!t)return{say:'Welke prioriteit? Zeg bijvoorbeeld: prioriteit, hoofdstuk 4 afmaken.'};if(i<0)return{say:'Je top 3 is al vol. Vink er eerst een af of pas hem aan op Overzicht.'};const p=jvProject(t);L[i]={t,p:p?p.name:'',done:false};return{say:`Prioriteit ${i+1}${d!=today()?' voor morgen':''}: ${t}.`,ch:true}}
   // inbox
-  if(m=n.match(/^\s*(?:onthoud dat|weet dat|vergeet niet dat|ter info)\s+(.+)$/)){const nm_=D.settings.profile.name||'jij',t=cap(raw.trim().replace(/^.*?(onthoud dat|weet dat|vergeet niet dat|ter info)\s+/i,'').replace(/\bik\b/gi,nm_).replace(/\bmijn\b/gi,'zijn').replace(/\bmij\b/gi,'hem').replace(/\bme\b/gi,'hem'));if(!D.jarvis.memOn)return{say:'Het geheugen staat uit in de instellingen.'};D.jarvis.memory.push({id:uid(),t,c:'overig',at:today()});return{say:'Onthouden, meneer.',ch:true}}
+  if(m=n.match(/^\s*(?:onthoud dat|weet dat|vergeet niet dat|ter info)\s+(.+)$/)){const nm_=D.settings.profile.name||'Brent',t=cap(raw.trim().replace(/^.*?(onthoud dat|weet dat|vergeet niet dat|ter info)\s+/i,'').replace(/\bik\b/gi,nm_).replace(/\bmijn\b/gi,'zijn').replace(/\bmij\b/gi,'hem').replace(/\bme\b/gi,'hem'));if(!D.jarvis.memOn)return{say:'Het geheugen staat uit in de instellingen.'};D.jarvis.memory.push({id:uid(),t,c:'overig',at:today()});return{say:'Onthouden, meneer.',ch:true}}
   if(has(/\bplan (mijn|de|me een) (dag|week|middag|avond|ochtend)\b|\b(dag|week)planning maken\b/))return{say:'Voor een planvoorstel heb ik Claude nodig. Zet je Claude-sleutel in Instellingen › Jarvis, dan plan ik je dag of week rond je agenda en top 3.'};
   if(m=n.match(/^\s*(?:noteer|onthoud|schrijf op|idee|taak|todo|to do|zet op mijn lijst|herinnering)\b[: ]*(.+)$/)){const t=jt(m[1]);if(!t)return{say:'Wat moet ik noteren?'};const p=jvProject(t);D.inbox.unshift({id:uid(),t,p:p?p.name:'',at:new Date().toISOString()});return{say:`In je inbox: ${t}.`,ch:true}}
   // timeblock
@@ -3224,7 +3214,7 @@ const MOT_BASE=[
  'De beste versie van jezelf wordt niet geboren, hij wordt gebouwd. Blok voor blok.',
  'Je hoeft niet alles te doen. Je moet de juiste drie dingen doen. Kijk naar je top 3 en kies.',
  'Een slechte dag is geen slechte week. Mis nooit twee keer, en je blijft vooruitgaan.',
- 'Sparen is jezelf later een cadeau geven. Elke euro die je laat staan, werkt voor de versie van jezelf van later.',
+ 'Sparen is jezelf later een cadeau geven. Elke euro die je laat staan, werkt voor de Brent van later.',
  'Focus is een spier. Hoe vaker je hem traint, hoe sterker hij wordt. Telefoon weg, timer aan.',
  'Twijfel verdwijnt niet door na te denken. Hij verdwijnt door te doen.',
  'Je projecten wachten niet op inspiratie. Ze wachten op jou.',
@@ -3236,7 +3226,7 @@ const MOT_BASE=[
  'Het hoeft niet groots. Het moet gedaan. Vijfentwintig minuten echte focus verslaan een dag half bezig zijn.',
  'Elke keer dat je doet wat je jezelf belooft, wordt de volgende keer makkelijker.',
  'Er komt geen beter moment. Er is alleen dit moment, en wat je ermee doet.',
- 'Vergelijk jezelf niet met anderen. Vergelijk jezelf met de versie van jezelf van vorige maand, en win.',
+ 'Vergelijk jezelf niet met anderen. Vergelijk jezelf met de Brent van vorige maand, en win.',
  'Een onregelmatig rooster vraagt om een regelmatige mindset. Jij bepaalt het ritme, niet je diensten.',
  'Doelen geven richting. Gewoontes zijn de motor. Zorg dat de motor vandaag draait.',
  'Je energie is beperkt. Geef hem aan wat telt, en zeg nee tegen de rest.',
@@ -3280,7 +3270,7 @@ function motPick(){let used=[];try{used=JSON.parse(localStorage.getItem('brent-d
 // met een Claude-sleutel schrijft Haiku elke dag een nieuwe, persoonlijke reeks speeches
 async function motAI(){if(!jvKey()||D.settings.motivAI===false||!navigator.onLine)return;if(D.motivAI&&D.motivAI.d==today()&&D.motivAI.list.length)return;if(MOT.busy)return;MOT.busy=true;
   try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':jvKey(),'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model:'claude-haiku-5-5',max_tokens:16000,output_config:{effort:'low'},system:'Je schrijft korte, originele motivatiespeeches in het Nederlands voor '+(D.settings.profile.name||'jij')+'. Geen citaten van bekende mensen, geen clichés als "geloof in jezelf", geen emoji. Krachtig, concreet, warm en direct, in de jij-vorm.',
+      body:JSON.stringify({model:'claude-haiku-5-5',max_tokens:16000,output_config:{effort:'low'},system:'Je schrijft korte, originele motivatiespeeches in het Nederlands voor '+(D.settings.profile.name||'Brent')+'. Geen citaten van bekende mensen, geen clichés als "geloof in jezelf", geen emoji. Krachtig, concreet, warm en direct, in de jij-vorm.',
         messages:[{role:'user',content:'[Status]\n'+jvContext()+'\n\nSchrijf 14 motivatiespeeches van twee of drie korte zinnen. Maak de helft persoonlijk op basis van de status (reeksen, top 3, training, sparen, projecten, energie, de dag van vandaag) en de rest algemeen over discipline, groei en volhouden. Antwoord alleen met een JSON-array van strings.'}]})});
     if(!r.ok)return;const m=await r.json(),tx=m.content.filter(c=>c.type=='text').map(c=>c.text).join(''),a=JSON.parse(tx.slice(tx.indexOf('['),tx.lastIndexOf(']')+1));
     const list=a.filter(x=>typeof x=='string'&&x.length>20&&x.length<320);if(list.length>=5){D.motivAI={d:today(),list};save()}}catch(e){console.warn('motivatie via Claude:',e)}finally{MOT.busy=false}}
@@ -3292,7 +3282,7 @@ function consistencySeries(days){const L=[];for(let i=days-1;i>=0;i--){const d=a
 function areaSpark(el,pts,color){if(!el)return;if(!pts||pts.length<2){el.innerHTML='';return}const W=el.clientWidth||200,H=el.clientHeight||38,vs=pts.map(p=>p.v),mn=Math.min(...vs),mx=Math.max(...vs),id='as'+(gid++);
   const P=pts.map((p,i)=>[i/(pts.length-1)*W,H-3-(p.v-mn)/((mx-mn)||1)*(H-8)]);let d=`M${P[0][0]},${P[0][1]}`;for(let i=1;i<P.length;i++){const[x0,y0]=P[i-1],[x1,y1]=P[i],c=(x0+x1)/2;d+=` C${c},${y0} ${c},${y1} ${x1},${y1}`}
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".35"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${W},${H} L0,${H}Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" style="filter:drop-shadow(0 0 4px ${color})"/><circle cx="${last(P)[0]}" cy="${last(P)[1]}" r="3" fill="${color}"/></svg>`}
-function renderNovaHome(){if(!isNova())return;const H=D.settings.home,t=today(),nm=nowMin(),name=D.settings.profile.name||'jij';
+function renderNovaHome(){if(!isNova())return;const H=D.settings.home,t=today(),nm=nowMin(),name=D.settings.profile.name||'Brent';
   $('jorb').style.display=jfOn()?'':'none';
   if(H.hero){$('heroHello').innerHTML=`${greet()},<br><b>${esc(name)}</b>`;const ev=agenda().filter(e=>e.d==t&&!(e.e&&mins(e.e)<nm)).length,bx=boxes(t),open=bx.filter(b=>!b.done).length;
     $('heroSub').innerHTML=`<span><i></i>${new Date().toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})}</span>${fOn('agenda')?`<span>${ev} ${ev==1?'afspraak':'afspraken'}</span>`:''}${fOn('time')?`<span>${open} ${open==1?'blok':'blokken'} te gaan</span>`:''}${['save','train','proj','time'].some(fOn)?`<span>momentum ${computeScore()}</span>`:''}`;motShow();qtShow()}
@@ -3534,7 +3524,7 @@ async function whyAI(){const k=D.why.sel,a=whyA(k),ar=whyArea(k);if(!jvKey()){to
   if(!whyN(k)){whyGive();return}WY.busy=true;$('wAI').textContent='Even denken…';
   try{const ans=WHY_Q.filter(x=>whyClean(a[x.q])).map(x=>`${x.t} ${whyClean(a[x.q])}`).join('\n'),mood=(WHY_MOODS.find(m=>m[0]==D.why.mood)||[,'niet opgegeven'])[1];
     const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':jvKey(),'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model:'claude-haiku-5-5',max_tokens:4000,output_config:{effort:'low'},system:`Je bent Jarvis, de persoonlijke coach van ${D.settings.profile.name||'jij'}. Schrijf een korte peptalk in het Nederlands, in de jij-vorm: vier tot zes zinnen, warm, direct en concreet. Gebruik zijn eigen woorden en redenen, en eindig met één kleine actie die hij nu kan doen. Geen citaten van bekende mensen, geen clichés, geen emoji, geen opsomming.`,
+      body:JSON.stringify({model:'claude-haiku-5-5',max_tokens:4000,output_config:{effort:'low'},system:`Je bent Jarvis, de persoonlijke coach van ${D.settings.profile.name||'Brent'}. Schrijf een korte peptalk in het Nederlands, in de jij-vorm: vier tot zes zinnen, warm, direct en concreet. Gebruik zijn eigen woorden en redenen, en eindig met één kleine actie die hij nu kan doen. Geen citaten van bekende mensen, geen clichés, geen emoji, geen opsomming.`,
         messages:[{role:'user',content:`Gebied: ${ar.n}\nHoe hij zich nu voelt: ${mood}\n\nZijn antwoorden:\n${ans}\n\n[Status]\n${jvContext()}`}]})});
     if(!r.ok)throw new Error('HTTP '+r.status);const m=await r.json(),tx=m.content.filter(c=>c.type=='text').map(c=>c.text).join('').trim();if(!tx)throw new Error('leeg');whyShowPep(tx,'Peptalk van Jarvis');whyKeep(tx,true)}
   catch(e){console.warn('peptalk:',e);toast('Peptalk lukte niet. Je krijgt er een uit je eigen antwoorden.');whyGive()}finally{WY.busy=false;if($('wAI'))$('wAI').textContent='Peptalk van Jarvis'}}
@@ -3571,7 +3561,7 @@ document.addEventListener('keydown',e=>{if(e.target&&e.target.id=='wNew'&&e.key=
 function whyLines(){const L=[];whyAreas().forEach(ar=>{const a=whyA(ar.k),w=whyClean(a.dieper)||whyClean(a.waarom);if(w)L.push(`${ar.n}: je doet dit omdat ${whyBc(w)}. Vergeet dat niet als het zwaar wordt.`);
   if(whyClean(a.wie))L.push(`Wie je wilt worden: “${whyClean(a.wie)}”. Vandaag mag je dat laten zien.`);if(whyClean(a.gevoel))L.push(`Stel je het voor: “${whyClean(a.gevoel)}”. Daar werk je vandaag naartoe.`)});return L}
 function whyCtx(){const L=whyAreas().map(ar=>{const a=whyA(ar.k),x=WHY_Q.filter(q=>whyClean(a[q.q])).map(q=>`${q.q}: ${whyClean(a[q.q])}`);return x.length?`- ${ar.n}: ${x.join(' | ')}`:null}).filter(Boolean);
-  return L.length?'Waarom van de gebruiker, in zijn eigen woorden (gebruik dit om hem aan te moedigen als hij twijfelt, geen zin heeft of motivatie vraagt):\n'+L.join('\n'):''}
+  return L.length?'Waarom van Brent, in zijn eigen woorden (gebruik dit om hem aan te moedigen als hij twijfelt, geen zin heeft of motivatie vraagt):\n'+L.join('\n'):''}
 
 /* ============ AANKOOPKEURING: heb je het nodig, of wil je het alleen? ============ */
 const BUY_Q=[
@@ -3621,7 +3611,7 @@ function buyTips(v,a,J){const kw=BY.n.toLowerCase(),is=re=>re.test(kw),L=[],dl=b
   else if(is(/sport|gewicht|halter|creatine|eiwit|hardloop/))L.push('Houdt dit je training echt tegen, of kun je vandaag ook zonder trainen?');
   else L.push('Waar ligt dit over een jaar: in gebruik of in een kast?');
   if(v>=20)L.push(`Bij jouw gebruik kost het in het eerste jaar ongeveer ${eur2(Math.round(v/yr*100)/100)} per keer. Is het dat waard?`);
-  if(!J.need)L.push('Wat zou je partner zeggen als je dit laat zien naast jullie spaardoel?');
+  if(!J.need)L.push('Wat zou je vriendin zeggen als je dit laat zien naast jullie spaardoel?');
   return{adv,L:L.slice(0,4)}}
 function buyReset(){BY={i:-1,n:'',v:'',why:'',a:{},id:null,ai:'',busy:false,k:''}}
 function buyItem(){return BY.id?D.buy.list.find(x=>x.id==BY.id):null}
@@ -3658,9 +3648,9 @@ function buyDo(k){const J=buyJudge(BY.p,BY.a,buyItem()),v=BY.p,n=BY.n;
   else{const against=J.k=='wachten'||J.k=='niet';if(against&&!confirm(`${eur2(v)} uitgeven aan “${n}” terwijl het advies nee is?`))return;const r=txAdd(v,'',n,today());buySet('koop',{end:today(),vk:J.k,against});save();toast(`${eur2(v)} gelogd in potje ${r.c.n}.${r.warn}`)}
   buyReset();renderPage()}
 async function buyAsk(){if(BY.busy||!jvKey())return;if(!navigator.onLine){toast('Geen internet. Het oordeel hierboven werkt wel.');return}BY.busy=true;const tok=BY,b=$('byAsk');if(b)b.textContent='Even denken…';
-  try{const J=buyJudge(BY.p,BY.a,buyItem()),h=buyHome(),nm=D.settings.profile.name||'jij',q=buyQs().map(x=>`${x.t} ${(x.o.find(o=>o[0]==BY.a[x.q])||[,'-'])[1]}`).join('\n');
+  try{const J=buyJudge(BY.p,BY.a,buyItem()),h=buyHome(),nm=D.settings.profile.name||'Brent',q=buyQs().map(x=>`${x.t} ${(x.o.find(o=>o[0]==BY.a[x.q])||[,'-'])[1]}`).join('\n');
     const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':jvKey(),'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model:'claude-haiku-5-5',max_tokens:4000,output_config:{effort:'low'},system:`Je bent Jarvis en beoordeelt een aankoop van ${nm}. Het grote doel is zoveel mogelijk sparen om samen met een partner uit huis te gaan. Geef in drie tot vijf korte zinnen, in het Nederlands en in de jij-vorm, je eerlijke mening: is dit nodig of een wens? Ontmoedig wensen met concrete argumenten over dit product en noem een gratis of goedkoper alternatief. Raad echte noodzaak voor gezondheid, veiligheid of werk nooit af. Verzin geen prijzen of feiten. Geen opsomming, geen emoji.`,
+      body:JSON.stringify({model:'claude-haiku-5-5',max_tokens:4000,output_config:{effort:'low'},system:`Je bent Jarvis en beoordeelt een aankoop van ${nm}. Het grote doel is zoveel mogelijk sparen om samen met een vriendin uit huis te gaan. Geef in drie tot vijf korte zinnen, in het Nederlands en in de jij-vorm, je eerlijke mening: is dit nodig of een wens? Ontmoedig wensen met concrete argumenten over dit product en noem een gratis of goedkoper alternatief. Raad echte noodzaak voor gezondheid, veiligheid of werk nooit af. Verzin geen prijzen of feiten. Geen opsomming, geen emoji.`,
         messages:[{role:'user',content:`Aankoop: ${BY.n}, ${BY.p} euro\nReden: ${BY.why||'niet ingevuld'}\n\n${q}\n\nOordeel van het dashboard: ${BUY_V[J.k][0]} (nodig-score ${J.sc} van 100)\nGespaard: ${h.bal} euro van ${h.goal} euro${h.pm?`, ongeveer ${Math.round(h.pm)} euro per maand erbij`:''}`}]})});
     if(!r.ok)throw new Error('HTTP '+r.status);const m=await r.json(),tx=m.content.filter(c=>c.type=='text').map(c=>c.text).join('').trim();if(!tx||m.stop_reason=='refusal')throw new Error('geen antwoord');tok.ai=tx}
   catch(e){console.warn('keuring via Claude:',e);toast('Jarvis kon niet antwoorden. Het oordeel op het scherm blijft gelden.')}finally{tok.busy=false;if(tok===BY&&PAGE=='buy'){buyMain(true);const a=$('byAI');if(a&&BY.ai)a.scrollIntoView({block:'nearest'})}}}
@@ -3676,7 +3666,7 @@ function buySide(){const h=buyHome(),p=h.goal?Math.min(100,h.bal/h.goal*100):0;
 function renderBuy(force){buyMain(force===true);buySide()}
 function buyNav(){const el=$('m-buy');if(!el||!D.buy)return;const L=buyOpen(),r=L.filter(x=>x.until<=today()).length;el.textContent=r?r+' KLAAR':L.length||''}
 function buyFill(n,v){buyReset();BY.n=cap(String(n||'').trim()).slice(0,80);BY.v=v>0?String(v).replace('.',','):'';go('buy');if(BY.n&&v>0)buyStart();else renderBuy(true)}
-function buyCtx(){const L=buyOpen(),h=buyHome();return`Aankoopkeuring: de gebruiker spaart om samen met een partner uit huis te gaan.${h.pm?` Er komt ongeveer ${Math.round(h.pm)} euro per maand bij.`:''} Wil hij iets kopen, gebruik dan aankoop_keuren en ontmoedig wensen; raad echte noodzaak voor gezondheid, veiligheid of werk nooit af. Verlanglijst: ${L.map(x=>`${x.n} (${x.v} euro, wacht tot ${x.until})`).join('; ')||'leeg'}.`}
+function buyCtx(){const L=buyOpen(),h=buyHome();return`Aankoopkeuring: Brent spaart om samen met zijn vriendin uit huis te gaan.${h.pm?` Er komt ongeveer ${Math.round(h.pm)} euro per maand bij.`:''} Wil hij iets kopen, gebruik dan aankoop_keuren en ontmoedig wensen; raad echte noodzaak voor gezondheid, veiligheid of werk nooit af. Verlanglijst: ${L.map(x=>`${x.n} (${x.v} euro, wacht tot ${x.until})`).join('; ')||'leeg'}.`}
 document.addEventListener('click',e=>{if(!e.target.closest)return;let el;
   if(e.target.closest('#byGo')){buyStart();return}if(e.target.closest('#byAsk')){buyAsk();return}
   if(el=e.target.closest('[data-byo]')){const Q=buyQs();BY.a[Q[BY.i].q]=el.dataset.byo;BY.i++;BY.ai='';renderBuy(true);return}
